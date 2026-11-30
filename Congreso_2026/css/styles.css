@@ -1,0 +1,225 @@
+
+/* ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #faf7fa;
+    color: #302438;
+    line-height: 1.6;
+}
+
+/* ENCABEZADO */
+header {
+    background: linear-gradient(135deg, #4b145f, #8b174d, #bd263f);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: #fce8f1;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+/* TÍTULOS */
+h2 {
+    color: #701b70;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* LÍNEA DEL TIEMPO */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    background: linear-gradient(#702080, #bd263f);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+/* EVENTOS */
+.evento {
+    padding: 15px 40px;
+    position: relative;
+    width: 50%;
+}
+
+.evento:nth-child(odd) {
+    left: 0;
+}
+
+.evento:nth-child(even) {
+    left: 50%;
+}
+
+/* CÍRCULOS */
+.evento::after {
+    content: '';
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    right: -12px;
+    background: #fff;
+    border: 5px solid #a21d61;
+    top: 28px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.evento:nth-child(even)::after {
+    left: -12px;
+}
+
+/* TARJETAS */
+.contenido {
+    padding: 25px;
+    background: white;
+    position: relative;
+    border-radius: 14px;
+    border-top: 5px solid #812080;
+    box-shadow: 0 5px 18px rgba(75, 20, 95, 0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contenido:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 24px rgba(139, 23, 77, 0.2);
+}
+
+.contenido h3 {
+    color: #751b70;
+    margin-bottom: 10px;
+}
+
+.contenido p {
+    margin: 8px 0;
+}
+
+/* ETIQUETAS */
+.fecha {
+    display: inline-block;
+    background: #f6e6f2;
+    color: #781d70;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.etiqueta {
+    color: #b32650;
+    font-weight: bold;
+}
+
+/* BOTONES */
+.boton {
+    background: linear-gradient(135deg, #702080, #b32650);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin-top: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: linear-gradient(135deg, #4b145f, #861637);
+    transform: scale(1.04);
+}
+
+/* REFLEXIONES */
+.reflexion {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    background: #fff0f3;
+    border-left: 4px solid #bd263f;
+    border-radius: 8px;
+}
+
+.reflexion.visible {
+    display: block;
+}
+
+/* CONCLUSIÓN */
+.conclusion {
+    background: linear-gradient(135deg, #4b145f, #8b174d, #bd263f);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.conclusion h2 {
+    color: white;
+}
+
+.conclusion p {
+    margin: 12px 0;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background: #32133d;
+    color: #f8e9f1;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* DISEÑO RESPONSIVO */
+@media screen and (max-width: 700px) {
+    .timeline::after {
+        left: 25px;
+    }
+
+    .evento {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 10px;
+    }
+
+    .evento:nth-child(even) {
+        left: 0;
+    }
+
+    .evento::after,
+    .evento:nth-child(even)::after {
+        left: 13px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
+
