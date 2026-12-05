@@ -1,225 +1,440 @@
 
-/* ESTILOS GENERALES */
+/* CONFIGURACIÓN GENERAL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #faf7fa;
-    color: #302438;
-    line-height: 1.6;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f3fa;
+    color: #30233a;
+    line-height: 1.7;
 }
 
-/* ENCABEZADO */
-header {
+/* PORTADA */
+.portada {
+    min-height: 430px;
     background: linear-gradient(135deg, #4b145f, #8b174d, #bd263f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
     color: white;
-    text-align: center;
-    padding: 55px 20px;
 }
 
-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 12px;
+.contenido-portada {
+    max-width: 850px;
 }
 
-header p {
-    font-size: 1.1rem;
-    color: #fce8f1;
+.subtitulo {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #e8b9e9;
 }
 
-/* CONTENEDOR */
-.contenedor {
-    max-width: 1100px;
-    margin: 45px auto;
-    padding: 20px;
+.portada h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
 }
 
-/* TÍTULOS */
-h2 {
-    color: #701b70;
-    text-align: center;
-    margin-bottom: 35px;
+.portada p {
+    font-size: 17px;
+    margin-bottom: 25px;
 }
 
-/* LÍNEA DEL TIEMPO */
-.timeline {
-    position: relative;
-    max-width: 900px;
-    margin: auto;
-}
-
-.timeline::after {
-    content: '';
-    position: absolute;
-    width: 5px;
-    background: linear-gradient(#702080, #bd263f);
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    margin-left: -2px;
-}
-
-/* EVENTOS */
-.evento {
-    padding: 15px 40px;
-    position: relative;
-    width: 50%;
-}
-
-.evento:nth-child(odd) {
-    left: 0;
-}
-
-.evento:nth-child(even) {
-    left: 50%;
-}
-
-/* CÍRCULOS */
-.evento::after {
-    content: '';
-    position: absolute;
-    width: 19px;
-    height: 19px;
-    right: -12px;
-    background: #fff;
-    border: 5px solid #a21d61;
-    top: 28px;
-    border-radius: 50%;
-    z-index: 1;
-}
-
-.evento:nth-child(even)::after {
-    left: -12px;
-}
-
-/* TARJETAS */
-.contenido {
-    padding: 25px;
-    background: white;
-    position: relative;
-    border-radius: 14px;
-    border-top: 5px solid #812080;
-    box-shadow: 0 5px 18px rgba(75, 20, 95, 0.12);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.contenido:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 9px 24px rgba(139, 23, 77, 0.2);
-}
-
-.contenido h3 {
-    color: #751b70;
-    margin-bottom: 10px;
-}
-
-.contenido p {
-    margin: 8px 0;
-}
-
-/* ETIQUETAS */
-.fecha {
+.enlace-portada {
     display: inline-block;
-    background: #f6e6f2;
-    color: #781d70;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 0.85rem;
-    margin-bottom: 12px;
-}
-
-.etiqueta {
-    color: #b32650;
-    font-weight: bold;
-}
-
-/* BOTONES */
-.boton {
-    background: linear-gradient(135deg, #702080, #b32650);
-    color: white;
-    border: none;
-    padding: 11px 18px;
-    margin-top: 15px;
-    border-radius: 8px;
-    cursor: pointer;
+    background: white;
+    color: #76194e;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
 }
 
+.enlace-portada:hover {
+    background: #f3d7ee;
+    transform: translateY(-3px);
+}
+
+/* INTRODUCCIÓN */
+.introduccion {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.introduccion h2 {
+    color: #711c67;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.introduccion p {
+    margin-bottom: 15px;
+    color: #5b5061;
+}
+
+/* ENCABEZADO DE SECCIÓN */
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.encabezado-seccion h2 {
+    font-size: 34px;
+    color: #711c67;
+    margin-bottom: 10px;
+}
+
+.encabezado-seccion p {
+    color: #75677c;
+}
+
+/* LÍNEA DEL TIEMPO */
+.linea-tiempo {
+    padding: 60px 20px;
+    background: #f1e7f3;
+}
+
+.contenedor-eventos {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+}
+
+/* Línea vertical */
+.contenedor-eventos::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(#8b174d, #634186);
+    border-radius: 10px;
+}
+
+/* EVENTOS */
+.evento {
+    position: relative;
+    padding-left: 55px;
+    margin-bottom: 35px;
+}
+
+.marcador {
+    position: absolute;
+    left: 5px;
+    top: 25px;
+    width: 24px;
+    height: 24px;
+    background: #bd263f;
+    border: 5px solid #f1e7f3;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.tarjeta {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(75, 20, 95, 0.10);
+    border-left: 5px solid #8b174d;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(75, 20, 95, 0.16);
+}
+
+.fecha {
+    color: #8b174d;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: #f3e1f1;
+    color: #711c67;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.tarjeta h3 {
+    color: #4b145f;
+    font-size: 22px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.ponente {
+    color: #65566c;
+    margin-bottom: 15px;
+}
+
+.tarjeta > p {
+    margin-bottom: 15px;
+}
+
+/* FOTOGRAFÍAS */
+.imagen-ponente {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 15px auto 20px;
+    box-shadow: 0 4px 12px rgba(75, 20, 95, 0.15);
+}
+
+/* BOTONES */
+.boton {
+    background: linear-gradient(135deg, #711c67, #bd263f);
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
 .boton:hover {
-    background: linear-gradient(135deg, #4b145f, #861637);
+    background: #4b145f;
     transform: scale(1.04);
 }
 
 /* REFLEXIONES */
 .reflexion {
     display: none;
-    margin-top: 15px;
-    padding: 15px;
-    background: #fff0f3;
-    border-left: 4px solid #bd263f;
-    border-radius: 8px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 2px solid #ead8eb;
 }
 
 .reflexion.visible {
     display: block;
+    animation: aparecer 0.4s ease;
 }
 
-/* CONCLUSIÓN */
-.conclusion {
-    background: linear-gradient(135deg, #4b145f, #8b174d, #bd263f);
+.apartado {
+    background: #f8f1f8;
+    padding: 17px;
+    border-radius: 10px;
+    margin-bottom: 13px;
+    border-left: 4px solid #8b174d;
+}
+
+.apartado h4 {
+    color: #711c67;
+    margin-bottom: 7px;
+}
+
+.apartado p {
+    color: #5b5061;
+    font-size: 14px;
+}
+
+.apartado.meta {
+    background: #f9eeee;
+    border-left-color: #bd263f;
+}
+
+/* ANIMACIÓN */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* COMPROMISO */
+.compromiso {
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #4b145f, #8b174d);
     color: white;
-    padding: 35px;
-    border-radius: 15px;
-    margin-top: 50px;
+}
+
+.contenido-compromiso {
+    max-width: 850px;
+    margin: auto;
     text-align: center;
 }
 
-.conclusion h2 {
-    color: white;
+.contenido-compromiso h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
 }
 
-.conclusion p {
-    margin: 12px 0;
+.contenido-compromiso p {
+    margin-bottom: 15px;
+}
+
+/* META PERSONAL */
+.meta-personal {
+    padding: 75px 20px;
+    background: #f8f3fa;
+}
+
+.contenido-meta {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.contenido-meta h2 {
+    color: #711c67;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.contenido-meta p {
+    color: #5b5061;
+    margin-bottom: 15px;
 }
 
 /* PIE DE PÁGINA */
-footer {
-    background: #32133d;
-    color: #f8e9f1;
+.footer {
+    background: #32103e;
+    color: white;
     text-align: center;
-    padding: 20px;
-    margin-top: 50px;
+    padding: 30px 20px;
 }
 
-/* DISEÑO RESPONSIVO */
-@media screen and (max-width: 700px) {
-    .timeline::after {
-        left: 25px;
+.footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* DISEÑO PARA CELULARES */
+@media (max-width: 600px) {
+
+    .portada {
+        min-height: 380px;
+    }
+
+    .portada h1 {
+        font-size: 30px;
+    }
+
+    .portada p {
+        font-size: 15px;
+    }
+
+    .introduccion h2,
+    .encabezado-seccion h2,
+    .contenido-compromiso h2,
+    .contenido-meta h2 {
+        font-size: 25px;
+    }
+
+    .linea-tiempo {
+        padding: 45px 12px;
     }
 
     .evento {
-        width: 100%;
-        padding-left: 60px;
-        padding-right: 10px;
+        padding-left: 38px;
     }
 
-    .evento:nth-child(even) {
+    .contenedor-eventos::before {
+        left: 10px;
+    }
+
+    .marcador {
         left: 0;
+        width: 24px;
+        height: 24px;
     }
 
-    .evento::after,
-    .evento:nth-child(even)::after {
-        left: 13px;
+    .tarjeta {
+        padding: 20px 16px;
     }
 
-    header h1 {
-        font-size: 1.8rem;
+    .tarjeta h3 {
+        font-size: 19px;
+    }
+
+    .imagen-ponente {
+        max-width: 220px;
     }
 }
+/* LOGOTIPO OFICIAL */
+.logo-congreso {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto 25px;
+    border-radius: 12px;
+}
 
+/* TARJETA DE PRESENTACIÓN */
+.tarjeta-presentacion {
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.datos-estudiante {
+    background: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 18px;
+    border-top: 5px solid #8b174d;
+    box-shadow: 0 5px 20px rgba(75, 20, 95, 0.12);
+}
+
+.datos-estudiante h2 {
+    color: #4b145f;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.datos-estudiante p {
+    color: #65566c;
+    font-size: 16px;
+}
+
+.grupo {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 22px;
+    background: #f3e1f1;
+    color: #711c67;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .logo-congreso {
+        max-width: 260px;
+    }
+
+    .datos-estudiante h2 {
+        font-size: 22px;
+    }
+}
